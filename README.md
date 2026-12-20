@@ -1,4 +1,6 @@
-# Adding News
+# Portfolio
+
+## Adding News
 
 1. Open `app/data/site.js`.
 2. Add a new entry at the **top** of the `news` list:
@@ -21,7 +23,7 @@
 
 3. Commit and push. The site updates automatically in about a minute.
 
-# Adding a Project
+## Adding a Project
 
 1. Open `app/data/site.js`.
 2. Add a new entry to the `projects` list, in the position it should appear:
