@@ -226,7 +226,7 @@ export const projects = [
     name: 'Readium',
     year: 2026,
     blurb:
-      "Brings Bangladesh's daily newspaper editorials into one place to read, highlight and revisit for written exams.",
+      "Brings Bangladesh's daily newspaper editorials & opinions into one place to read, highlight and revisit later.",
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
     demo: 'https://readium24.vercel.app/',
     preview: { image: '/Readium.svg' },
