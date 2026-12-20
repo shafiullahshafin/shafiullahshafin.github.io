@@ -34,7 +34,6 @@
      year: 2026,
      blurb: 'One short sentence about the project.',
      stack: ['Next.js', 'TypeScript', 'PostgreSQL'],
-     github: 'https://github.com/shafiullahshafin/readium',
      demo: 'https://readium24.vercel.app/',
      preview: { image: '/Readium.svg' },
    },
@@ -46,7 +45,7 @@
    | `year` | Year it was built |
    | `blurb` | One short sentence |
    | `stack` | Main languages and tools |
-   | `github` | Repository link |
+   | `github` | Optional repository link. Leave it out if the repo is private |
    | `demo` | Optional live link. Leave it out if there is none |
    | `preview` | Cover image in `public/` |
 

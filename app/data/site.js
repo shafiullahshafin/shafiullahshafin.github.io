@@ -226,9 +226,8 @@ export const projects = [
     name: 'Readium',
     year: 2026,
     blurb:
-      'A daily reading platform that gathers editorials and opinion from Bangladeshi newspapers, with archive search, highlights, notes and PDF export.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase'],
-    github: 'https://github.com/shafiullahshafin/readium',
+      "A curated daily digest of editorials and opinion from Bangladesh's leading newspapers, helping job aspirants sharpen the analysis and argument that written exams demand.",
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
     demo: 'https://readium24.vercel.app/',
     preview: { image: '/Readium.svg' },
   },
