@@ -44,17 +44,6 @@ def bg_blueprint(theme):
             f'<g stroke="{light}" stroke-width="2" opacity="0.18">{"".join(bold)}</g>' + marks)
 
 
-def bg_pixels(theme):
-    """Retro game world: scattered pixel blocks of a few sizes."""
-    _bg, deep, light, _ink = theme
-    blocks = [(90, 120, 40, 0.25), (170, 200, 24, 0.18), (260, 90, 18, 0.15), (120, 690, 48, 0.2),
-              (230, 760, 26, 0.15), (330, 640, 18, 0.12), (1380, 110, 44, 0.22), (1470, 210, 26, 0.16),
-              (1290, 190, 18, 0.12), (1420, 700, 52, 0.2), (1320, 780, 24, 0.15), (1520, 620, 20, 0.14),
-              (560, 60, 16, 0.1), (1040, 820, 18, 0.1), (700, 830, 22, 0.12), (980, 60, 20, 0.1)]
-    return ''.join(f'<rect x="{x}" y="{y}" width="{s_}" height="{s_}" rx="{s_ // 5}" fill="{light}" opacity="{o}"/>'
-                   for x, y, s_, o in blocks)
-
-
 def bg_circuit(theme):
     """Circuit board: right-angled traces ending in solder pads."""
     _bg, deep, light, _ink = theme
@@ -90,6 +79,18 @@ def bg_rings(theme):
     return rings + sparkles
 
 
+def bg_ruled(theme):
+    """Reading page: ruled lines with a margin and a few scattered quote marks."""
+    _bg, deep, light, _ink = theme
+    rules = ''.join(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(60, H, 56))
+    margin = f'<line x1="150" y1="0" x2="150" y2="{H}" stroke="{light}" stroke-width="3" opacity="0.3"/>'
+    quotes = ''.join(
+        f'<text x="{x}" y="{y}" font-family="Georgia, serif" font-size="{sz}" font-weight="700" '
+        f'fill="{light}" opacity="{o}">\u201c</text>'
+        for x, y, sz, o in [(230, 260, 160, 0.22), (1360, 250, 120, 0.18), (1400, 790, 180, 0.2), (260, 800, 110, 0.15)])
+    return f'<g stroke="{light}" stroke-width="2" opacity="0.12">{rules}</g>' + margin + quotes
+
+
 # Image2BIM
 def iso(x, y, z, s=46, cx=1140, cy=470):
     c, sn = math.cos(math.radians(30)), math.sin(math.radians(30))
@@ -121,34 +122,29 @@ def image2bim_art():
             + f'<circle cx="{cam[0]:.0f}" cy="{cam[1]:.0f}" r="9" fill="#ffffff"/>')
 
 
-# Maze Runner
-def maze_art():
-    x0, y0, cell, cols, rows = 900, 190, 52, 11, 10
-    panel = (f'<rect x="{x0 - 24}" y="{y0 - 24}" width="{cols * cell + 48}" height="{rows * cell + 48}" '
-             f'rx="28" fill="#485260"/>')
-    grid = []
-    for i in range(cols + 1):
-        grid.append(f'<line x1="{x0 + i * cell}" y1="{y0}" x2="{x0 + i * cell}" y2="{y0 + rows * cell}"/>')
-    for j in range(rows + 1):
-        grid.append(f'<line x1="{x0}" y1="{y0 + j * cell}" x2="{x0 + cols * cell}" y2="{y0 + j * cell}"/>')
-    grid = '<g stroke="#5c6475" stroke-width="2">' + ''.join(grid) + '</g>'
-    path = [(1, 7), (2, 7), (3, 7), (3, 6), (3, 5), (4, 5), (5, 5), (6, 5), (6, 4), (6, 3), (7, 3), (8, 3)]
-    body = ''.join(
-        f'<rect x="{x0 + c * cell + 5}" y="{y0 + r * cell + 5}" width="{cell - 10}" height="{cell - 10}" rx="10" fill="#7fb894"/>'
-        for c, r in path[:-1]
-    )
-    hc, hr = path[-1]
-    head = (f'<rect x="{x0 + hc * cell + 3}" y="{y0 + hr * cell + 3}" width="{cell - 6}" height="{cell - 6}" rx="12" fill="#a9d3b6"/>'
-            f'<circle cx="{x0 + hc * cell + 34}" cy="{y0 + hr * cell + 18}" r="5" fill="#3b424e"/>'
-            f'<circle cx="{x0 + hc * cell + 34}" cy="{y0 + hr * cell + 34}" r="5" fill="#3b424e"/>')
-    fc, fr = 9, 3
-    food = (f'<circle cx="{x0 + fc * cell + cell / 2}" cy="{y0 + fr * cell + cell / 2}" r="17" fill="#b67972"/>'
-            f'<rect x="{x0 + fc * cell + cell / 2 - 2}" y="{y0 + fr * cell + 6}" width="4" height="10" rx="2" fill="#7fb894"/>')
-    walls = ''.join(
-        f'<rect x="{x0 + a * cell}" y="{y0 + b * cell - 5}" width="{w * cell}" height="10" rx="5" fill="#beac82"/>'
-        for a, b, w in [(1, 2, 3), (7, 7, 3)]
-    )
-    return panel + grid + walls + body + head + food
+# Readium
+def readium_art():
+    px, py, pw, ph = 900, 170, 470, 560
+    shadow = f'<rect x="{px + 18}" y="{py + 22}" width="{pw}" height="{ph}" rx="26" fill="#3f3524" opacity="0.45"/>'
+    back = f'<rect x="{px + 40}" y="{py - 30}" width="{pw}" height="{ph}" rx="26" fill="#efe6d2"/>'
+    page = f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="26" fill="#ffffff"/>'
+    masthead = (f'<rect x="{px + 40}" y="{py + 44}" width="{pw - 80}" height="34" rx="10" fill="#6a5b3f"/>'
+                f'<rect x="{px + 40}" y="{py + 96}" width="{pw - 80}" height="4" rx="2" fill="#d9c49a"/>')
+    lines = []
+    y = py + 140
+    for i, w in enumerate([390, 360, 380, 300, 0, 0, 340, 370, 250]):
+        if w:
+            lines.append(f'<rect x="{px + 40}" y="{y}" width="{w}" height="14" rx="7" fill="#d8d0bf"/>')
+        y += 40
+    hl = (f'<rect x="{px + 30}" y="{py + 333}" width="380" height="34" rx="8" fill="#e8cf7a" opacity="0.85"/>'
+          f'<rect x="{px + 40}" y="{py + 343}" width="360" height="14" rx="7" fill="#8a7650"/>')
+    mark = (f'<path d="M {px + pw - 110} {py - 30} h 56 v 120 l -28 -24 l -28 24 z" fill="#b38f4d"/>')
+    pen = (f'<g transform="translate({px + pw + 30} {py + 300}) rotate(35)">'
+           f'<rect x="-18" y="-150" width="36" height="210" rx="10" fill="#d9c49a"/>'
+           f'<rect x="-18" y="-150" width="36" height="46" rx="10" fill="#b38f4d"/>'
+           f'<path d="M -18 60 L 0 104 L 18 60 Z" fill="#f3ecdc"/>'
+           f'<path d="M -6 88 L 0 104 L 6 88 Z" fill="#e8cf7a"/></g>')
+    return shadow + back + page + masthead + ''.join(lines) + hl + mark + pen
 
 
 # C Compiler (ARM64)
@@ -213,7 +209,7 @@ def jarvis_art():
 
 THEMES = {
     'Image2BIM': ('#406d69', '#335754', '#a1cfc7', '#dbece9'),
-    'MazeRunner': ('#3b424e', '#485260', '#7fb894', '#d6eadc'),
+    'Readium': ('#6a5b3f', '#57492f', '#d9c49a', '#f3ecdc'),
     'CCompiler': ('#40536d', '#334157', '#b0c1d7', '#e6ebf2'),
     'JARVIS': ('#49416c', '#393357', '#c5bedd', '#ebe9f3'),
 }
@@ -221,7 +217,7 @@ THEMES = {
 # name -> (illustration, visual centre of the illustration, backdrop)
 COVERS = {
     'Image2BIM': (image2bim_art, (1150, 520), bg_blueprint),
-    'MazeRunner': (maze_art, (1186, 450), bg_pixels),
+    'Readium': (readium_art, (1160, 450), bg_ruled),
     'CCompiler': (compiler_art, (1225, 450), bg_circuit),
     'JARVIS': (jarvis_art, (1225, 440), bg_rings),
 }

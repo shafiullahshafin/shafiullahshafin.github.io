@@ -223,13 +223,14 @@ export const projects = [
     preview: { image: '/Image2BIM.svg' },
   },
   {
-    name: 'Maze Runner',
+    name: 'Readium',
     year: 2026,
     blurb:
-      'A cross-platform desktop arcade game with difficulty levels and a global PostgreSQL leaderboard.',
-    stack: ['Python', 'Pygame', 'PostgreSQL', 'PyInstaller'],
-    github: 'https://github.com/shafiullahshafin/Maze-Runner',
-    preview: { image: '/MazeRunner.svg' },
+      'A daily reading platform that gathers editorials and opinion from Bangladeshi newspapers, with archive search, highlights, notes and PDF export.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Supabase'],
+    github: 'https://github.com/shafiullahshafin/readium',
+    demo: 'https://readium24.vercel.app/',
+    preview: { image: '/Readium.svg' },
   },
   {
     name: 'C Compiler',
