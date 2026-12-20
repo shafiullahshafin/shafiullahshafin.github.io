@@ -144,7 +144,9 @@ def readium_art():
            f'<rect x="-18" y="-150" width="36" height="46" rx="10" fill="#b38f4d"/>'
            f'<path d="M -18 60 L 0 104 L 18 60 Z" fill="#f3ecdc"/>'
            f'<path d="M -6 88 L 0 104 L 6 88 Z" fill="#e8cf7a"/></g>')
-    return shadow + back + page + masthead + ''.join(lines) + hl + mark + pen
+    # Scaled down so the whole page fits the 2.4:1 crop used by the project cards
+    body = shadow + back + page + masthead + ''.join(lines) + hl + mark + pen
+    return f'<g transform="translate(1186 446) scale(0.72) translate(-1186 -446)">{body}</g>'
 
 
 # C Compiler (ARM64)
@@ -217,7 +219,7 @@ THEMES = {
 # name -> (illustration, visual centre of the illustration, backdrop)
 COVERS = {
     'Image2BIM': (image2bim_art, (1150, 520), bg_blueprint),
-    'Readium': (readium_art, (1160, 450), bg_ruled),
+    'Readium': (readium_art, (1186, 446), bg_ruled),
     'CCompiler': (compiler_art, (1225, 450), bg_circuit),
     'JARVIS': (jarvis_art, (1225, 440), bg_rings),
 }
